@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "runs": 16,
+  "frames": 976,
+  "source_result_sha256": "c2739b9eb10076586ae38beaed10171c5b457073a6c23244fcd23433b691df7f",
+  "scope": "two_validation_scenes_engineering_acceptance",
+  "metrics": {
+    "frame_wall_seconds": {
+      "baseline_ms": 1638.9099113265297,
+      "optimized_ms": 1548.358543875215
+    },
+    "podp_integration_seconds": {
+      "baseline_ms": 645.8463496089622,
+      "optimized_ms": 568.1540555202357
+    },
+    "track_vote_seconds": {
+      "baseline_ms": 135.56646144391632,
+      "optimized_ms": 62.40707917757271
+    }
+  },
+  "general_exactness_proven": false,
+  "tail_latency_guaranteed": false,
+  "default_variant": "optimized",
+  "rollback": "base_freeze + track_vote baseline variant",
+  "coverage_step2_enabled": false,
+  "runtime_installed": false,
+  "old_manifest_sha256": "a27d15ef3f7f4f123d85e3908d99e7fe91582494f823d1a909e7a3d6b0cd0592",
+  "automatic_comparison_status": "EXACTNESS_PASS_TIMING_NEEDS_REVIEW",
+  "note": "Historical engineering acceptance; nested timing scopes; not a benchmark of this repackaged release."
+}

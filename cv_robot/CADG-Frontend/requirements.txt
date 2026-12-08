@@ -1,0 +1,3 @@
+# Install PyTorch separately for your platform/CUDA. Historical server: torch 2.2.0+cu121.
+numpy==1.26.4
+opencv-python==4.10.0.84

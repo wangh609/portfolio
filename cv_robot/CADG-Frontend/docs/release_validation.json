@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "scope": "release_packaging_and_synthetic_cpu_smoke_only",
+  "environment": {
+    "os": "Windows",
+    "python": "3.10.20",
+    "numpy": "1.26.4",
+    "opencv": "4.13.0",
+    "torch": "2.0.1"
+  },
+  "unit_tests": 11,
+  "synthetic_frames": 6,
+  "pretrained_weights_loaded": true,
+  "original_accepted_overlay_vs_release": {
+    "status": "PASS",
+    "scope": "original_accepted_overlay_vs_portable_release_synthetic_six_frame_cpu",
+    "compared_files": [
+      "analytic_dual_loop.csv",
+      "frame_probabilities.csv",
+      "object_beliefs.csv",
+      "object_motion_evidence.csv",
+      "object_semantic_motion.csv",
+      "podp_objects.ply",
+      "podp_primitives.csv",
+      "podp_primitives.ply",
+      "podp_probability.ply",
+      "primitive_beliefs.csv",
+      "podp_labels/000000.npz",
+      "podp_labels/000001.npz",
+      "podp_labels/000002.npz",
+      "podp_labels/000003.npz",
+      "podp_labels/000004.npz",
+      "podp_labels/000005.npz"
+    ],
+    "data_equal_bitwise": true,
+    "timing_and_path_metadata_excluded": true,
+    "real_scene_evaluation": false,
+    "benchmark": false
+  },
+  "visualization_outputs_verified": 7,
+  "core_source_and_model_hashes_preserved": true,
+  "new_real_scene_evaluation": false,
+  "release_cuda_execution_tested": false,
+  "new_performance_benchmark": false,
+  "training_started": false
+}

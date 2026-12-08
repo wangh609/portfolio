@@ -1,0 +1,45 @@
+{
+  "accepted_archive_sha256": "774684a92927d8c6f02463d91914266c28d93c3b69bcbf9ad8a2c5066833d01b",
+  "freeze_manifest_sha256": "1cc762812701ba48aeefd8cb2e5a501fcdf821a96ca3d21d6a151c285c2cc885",
+  "coverage_step2_enabled": false,
+  "core_source_copied_byte_for_byte": true,
+  "core_files": {
+    "analytic_dual_loop.py": "40bb0a66a32c24a3ef3e3aed37fea620813568933db2c06b43335682cc343718",
+    "dynamic_head_v3_runtime.py": "f385ca6e8de1594fae7e71f5e20179da0bfa7dd42e065e7d730c217ed69ff363",
+    "gat.py": "97355126c1b4f1bb1d0e945ca87774db6b44124f00b3e65c68ba571e66116c22",
+    "io.py": "c01fe6bd150680f71694e521d62eb89f871182f52878fb629eaa3702c9495cea",
+    "lifecycle.py": "810eb96666cafd8af5303834c785af4e7234e1416501c1c514d38d5b8253ffe1",
+    "motion_evidence.py": "9daa2dd9dbc0e1ec6ec3abd54abf69eb37dd44a6aed453200bdd2f00fe95c422",
+    "object_belief.py": "2817ed6ae9b77fc9bd76d7cbf8e908489a8449520a22dfa3a4f248f93b7d586d",
+    "pipeline.py": "580f447d8cd40155cd500e060d1f0214c8ecf5f90ba89681942b7c16f0951466",
+    "podp.py": "7003cc70ef95bcfb8bef5e4c36135add06359ce0d8b86b47a1daa2e2481d39a3",
+    "point_map.py": "8d361a5e1186f8fca212caff39e43e3e6fc6506d5823c16062f423bada2ca7f8",
+    "seeded_growth.py": "ae9f90cdd29e77b81a8ea70417aed35ea630f69d7b4cc9c588dedd7d5d8216d2",
+    "semantic_motion.py": "9b73f1793a04243c123ec2255a733d0d2767890d0511cabe19d6295d3397c10b",
+    "tracker.py": "b62aaabed173ac46dbb565c91799fd2b66b3a298e1768ab24e693ba0f9e8a6e0",
+    "types.py": "925a50f0118644851348bcc669bcce3a31a85cae10eae462f3d4fea569a4e4ee",
+    "uprm.py": "29917e78110038bb2acbdf170e82b413a1347e2cc6299d3cbd201c4f4e863b46",
+    "__init__.py": "c62265b79569c7d98ec5fe16977ca19fd3f49fcf47beca94ac83a3815c964f6a",
+    "gat_dynamic_v2/adapted_association.py": "6f7e7d5b34f6a081b787fb8aba035db107c1b9bdcc6207b7ca94a30e884fa455",
+    "gat_dynamic_v2/association_model.py": "6f516a2163950fbc2d94609dc1f38a726c23a4d63098fc7172f4163ced6b2656",
+    "gat_dynamic_v2/legacy_import.py": "5a3bf32b47246a706c0e6f27f2436961bc528c5c4c49031bb89682dc396d6e92",
+    "gat_dynamic_v2/legacy_model.py": "2618b032aef00e2bad40acc1070e116b0da6f37e1e0bde020a0b28693d70af9d",
+    "gat_dynamic_v2/metrics.py": "ffc540345b0c1a381cdcd8199fb90e38cef293caf1a33ad3fda4d656e118b7a4",
+    "gat_dynamic_v2/model.py": "8fd0839bc31a82754184db63f041550ce93ab5bb194e8d57b099d2fee4f2d5f4",
+    "gat_dynamic_v2/temporal_features.py": "98603a669806aa3ff5a0fc218511c1393530d0c5b9d5ace4491c18caf2766342",
+    "gat_dynamic_v2/__init__.py": "f54f593152175561e850b6e5a6b7345a9a58699c8427862cfe315971423fd3b3"
+  },
+  "models": {
+    "association_adapter.pt": "07d4757bd022596a730b7dfb616b86dd50435d09589d1506a88e168e379cf9f1",
+    "fast_slow_temporal_motion_gat_checkpoint.pt": "ea39fd4598f44e58347306153cd92c7f34fcb04754634a68aeffbfecd979ba17",
+    "legacy_dual_head_gat_full_corpus.yaml": "6484577eebdad74eca42db4fc7f48439fa296b677f27e563868b669067bc99f3"
+  },
+  "packaging_changes": [
+    "Portable CLI and config paths",
+    "Collected accepted optimization overlays",
+    "Materialized accepted feature-reduction substitutions",
+    "Removed profiling and experiment-runner dependencies",
+    "Added synthetic demo, compact tests and bilingual documentation"
+  ],
+  "training_code_and_raw_dataset_included": false
+}
