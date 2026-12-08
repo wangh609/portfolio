@@ -18,6 +18,6 @@ Personal portfolio: CV, Robot Manipulation, Game
     - 游戏使用的音频素材和图片素材来源在通关游戏时展示，本作品不进行商用，如有侵权联系删除。
 
 ## Contact
-Email: 2568691890@qq.com/whao4175@gmail.com
-Phone: 17739067179
+- Email: 2568691890@qq.com/whao4175@gmail.com
+- Phone: 17739067179
 
