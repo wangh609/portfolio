@@ -1,8 +1,6 @@
 # portfolio
 Personal portfolio: CV, Robot Manipulation, Game
-
 ## Contents
-- 📄 **CV**: [cv/resume.pdf](./cv/resume.pdf)
 - 🤖 **Robot Manipulation Project**
   - 简介：机器人抓取任务，前端感知与底层操作。
   - 技术栈：Python, ROS, PyTorch, OpenCV
@@ -16,6 +14,8 @@ Personal portfolio: CV, Robot Manipulation, Game
     - GoAHead
     - 在韩剧《夺命许愿》和国产ARG游戏《邺山彼处》的启发下，设计的规则怪谈小游戏。为什么操控视角始终看不到人物正脸？为什么迷宫深处总有奇怪响声？遵循规则，不要企图与其对视...
     - 游戏使用的音频素材和图片素材来源在通关游戏时展示，本作品不进行商用，如有侵权，请联系删除。
+    - <img width="1247" height="1387" alt="goahead" src="https://github.com/user-attachments/assets/271c17b5-d1cf-42a7-bdf7-79b3cc5d3db3" />
+
 
 ## Contact
 - Email: 2568691890@qq.com/whao4175@gmail.com
