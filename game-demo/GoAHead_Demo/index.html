@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10120f"><title>GoAHead · 不要回头</title><link rel="stylesheet" href="styles/style.css"></head>
+<body data-phase="ready">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol><symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="mapicon" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zm6-2v16m6-14v16"/></symbol>
+<symbol id="timericon" viewBox="0 0 24 24"><circle cx="12" cy="14" r="7.5"/><path d="M9 2h6m-3 0v4m0 3v5l3 1"/></symbol>
+</defs></svg>
+<header><span class="brandmark" role="img" aria-label="GoAHead"></span><div class="tools"><button id="sound" aria-label="关闭声音" aria-pressed="true" title="声音开关"><svg><use href="#audio"/></svg><span>声音开启</span></button><button id="fullscreen" aria-label="切换全屏" title="切换全屏"><svg><use href="#full"/></svg></button></div></header>
+<main id="viewport">
+<canvas id="scene" aria-label="第三人称迷宫画面"></canvas><div class="grain" aria-hidden="true"></div><div class="shade"></div>
+<div class="viewfinder" aria-hidden="true"><div class="viewmark tl"></div><div class="viewmark tr"></div><div class="viewmark bl"></div><div class="viewmark br"></div></div>
+<div class="feed" aria-label="摄像机状态"><i></i><b class="rec">REC</b><b class="standby">STBY</b><span>/</span> CAM 01</div>
+<aside class="map"><div class="maphead"><span><svg><use href="#mapicon"/></svg>迷宫图</span><small>PLAN</small></div><canvas id="map" width="260" height="260" aria-label="静态迷宫地图，左上入口，右下出口"></canvas><div class="legend"><span><b>△</b> 入口</span><span><b>▽</b> 出口</span></div></aside>
+<div class="cover-art" aria-hidden="true"></div>
+<section id="intro" class="message"><h1 class="sr-only">GoAHead</h1><p>沿着手电的光走出迷宫。听见身后的声音，也请继续向前。</p><button class="primary" id="start">进入迷宫 <span>⟶</span></button></section>
+<div id="cueNotice" role="status" hidden></div>
+<div id="fright" hidden><canvas id="face" width="420" height="400"></canvas><video id="failureVideo" playsinline preload="auto"></video></div>
+<section id="outcome" class="message" hidden aria-live="polite"><div class="eyebrow" id="outcomeLabel"></div><h2 id="outcomeTitle"></h2><p id="outcomeText"></p>
+<button class="primary" id="restart">重新开始 <span>⟶</span></button></section>
+<aside id="credits" hidden aria-label="素材来源与致谢"><h3><span aria-hidden="true">↗</span> 安全出口 <small>EXIT</small></h3>
+<strong>素材来源与致谢</strong>
+<dl><dt>图片素材</dt><dd><a href="https://huaban.com/user/dnxnyncs6u">dnxnyncs6u</a> · <a href="https://huaban.com/user/jnolzujdz1">jnolzujdz1</a> · <a href="https://huaban.com/user/nb666com">nb666com</a> · <a href="https://huaban.com/user/mxxa7awdfv">mxxa7awdfv</a></dd>
+<dt>BGM</dt><dd><a href="https://www.aigei.com/space/1043616">爱给网 / 1043616</a></dd>
+<dt>其它音效</dt><dd><a href="https://www.aigei.com/space/10070445">爱给网 / 10070445</a></dd></dl></aside>
+<div id="error" hidden>当前浏览器无法创建 3D 画面，请开启硬件加速后重新加载。</div>
+</main>
+<footer><div class="controls"><small>操作指引</small><label><kbd>W</kbd>向面前走</label><label><kbd>A</kbd>左转</label><label><kbd>D</kbd>右转</label><label class="forbid"><kbd>S</kbd>禁止回头</label></div><div class="clock"><svg><use href="#timericon"/></svg><div><small>本局用时</small><output id="time">00:00.0</output></div></div></footer>
+<script src="assets/textures/wall-atlas.js"></script><script src="src/maze.js"></script><script src="src/illusions.js"></script><script src="src/renderer.js"></script><script src="src/main.js"></script>
+</body></html>
