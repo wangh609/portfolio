@@ -11,7 +11,7 @@ Personal portfolio: CV, Robot Manipulation, Game
 
 - 🎮 **Game Demo**
   - 简介：个人偏好中式恐怖、宗教恐怖、荒诞诡异的解密游戏，以及休闲解密、个人竞技类游戏，多看多玩多学。
-    - GoAHead
+    - GoAHead[在线试玩](https://wangh609.github.io/portfolio/game-demo/GoAhead_Demo/dist/GoAHead.html)（建议使用电脑键盘游玩）
     - 在韩剧《夺命许愿》和国产ARG游戏《邺山彼处》的启发下，设计的规则怪谈小游戏。为什么操控视角始终看不到人物正脸？为什么迷宫深处总有奇怪响声？遵循规则，不要企图与其对视...
     - 游戏使用的音频素材和图片素材来源在通关游戏时展示，本作品不进行商用，如有侵权，请联系删除。
     - <img width="1247" height="1387" alt="goahead" src="https://github.com/user-attachments/assets/271c17b5-d1cf-42a7-bdf7-79b3cc5d3db3" />
