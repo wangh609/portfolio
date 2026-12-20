@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10120f"><title>GoAHead · 双人同行</title><link rel="stylesheet" href="styles/style.css"></head>
+<body data-phase="ready">
+<svg width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+<filter id="titleInk" color-interpolation-filters="sRGB">
+  <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  5 0 0 0 -.15"/>
+</filter>
+
+<symbol id="friends" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.2"/><path d="M2 19v-2q0-4 6-4t6 4v2zm12-14a3.2 3.2 0 0 1 0 6m2 2q6 0 6 4v2h-5"/></symbol>
+<symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol><symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="mapicon" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zm6-2v16m6-14v16"/></symbol>
+<symbol id="timericon" viewBox="0 0 24 24"><circle cx="12" cy="14" r="7.5"/><path d="M9 2h6m-3 0v4m0 3v5l3 1"/></symbol>
+</defs></svg>
+<header><span class="brandmark horrorTitle" role="img" aria-label="GoAHead"></span><div class="mission">双人同行 <span>/</span> 找到对方</div><div id="battery">
+  <span>共享电量</span><div class="pack"><i id="charge"></i></div><b id="percent">100%</b><small id="powerState">双灯开启</small>
+</div><div class="tools"><button id="sound" aria-label="关闭声音" aria-pressed="true" title="声音开关"><svg><use href="#audio"/></svg><span>声音开启</span></button><button id="fullscreen" aria-label="切换全屏" title="切换全屏"><svg><use href="#full"/></svg></button></div></header>
+<main id="viewport">
+<section class="view p1" id="view0" aria-label="玩家 1">
+  <canvas class="scene" id="scene0" aria-label="P1 第三人称视角"></canvas>
+  <div class="shade"></div>
+  
+  <div class="feed"><b>P1</b><span id="tag0"></span></div>
+  <div class="signal" id="signal0"></div>
+  <div class="notice" id="notice0" role="status" hidden></div>
+</section>
+<section class="view p2" id="view1" aria-label="玩家 2">
+  <canvas class="scene" id="scene1" aria-label="P2 第三人称视角"></canvas>
+  <div class="shade"></div>
+  
+  <div class="feed"><b>P2</b><span id="tag1"></span></div>
+  <div class="signal" id="signal1"></div>
+  <div class="notice" id="notice1" role="status" hidden></div>
+</section>
+<aside class="ledger" aria-label="双人实时统计与共享地图">
+  <table class="tally" aria-label="实时统计">
+    <thead><tr><th></th><th scope="col" title="让对方黑屏的总时间">致盲</th><th scope="col" title="隐藏对方定位箭头的次数">藏标</th><th scope="col" title="自己接近假队友的次数">上当</th></tr></thead>
+    <tbody>
+      <tr class="p1"><th scope="row">P1</th><td><b id="blind0">0.0</b>秒</td><td><b id="marks0">0</b>次</td><td><b id="fooled0">0</b>次</td></tr>
+      <tr class="p2"><th scope="row">P2</th><td><b id="blind1">0.0</b>秒</td><td><b id="marks1">0</b>次</td><td><b id="fooled1">0</b>次</td></tr>
+    </tbody>
+  </table>
+  <canvas id="sharedMap" width="384" height="384" aria-label="双方的位置与朝向"></canvas>
+</aside>
+<div class="cover-art" aria-hidden="true"></div>
+<section id="intro" class="message">
+  <div class="mode"><svg><use href="#friends"/></svg>本地双人 <i></i> 合作迷宫</div>
+  <h1 class="horrorTitle" aria-label="GoAHead">GoAHead</h1>
+  <h2>别回头，<em>找到我。</em></h2>
+  <p>从迷宫两端出发。小心，你看到的未必是队友。</p>
+  <div class="actions"><button class="primary" id="start">双人选角 <span>➜</span></button><button id="how" class="secondary"><svg><use href="#mapicon"/></svg>玩法说明</button></div>
+</section>
+<dialog id="manual" aria-labelledby="guide">
+  <form method="dialog"><button aria-label="关闭说明">×</button></form>
+  <h2 id="guide">玩法说明</h2>
+  <p>在迷宫里找到真正的队友。会合时，离自己起点更远的人获胜。</p>
+  <table><thead><tr><th>动作</th><th class="p1">P1</th><th class="p2">P2</th><th>效果</th></tr></thead>
+    <tbody>
+      <tr><td>前进</td><td>W</td><td>↑</td><td>按住时，共享地图上队友的箭头会消失。</td></tr>
+      <tr><td>转向</td><td>A / D</td><td>← / →</td><td>按住自由转向，队友暂时失明。每次按下会掉落一只动物，横躺挡路 2 秒。</td></tr>
+      <tr><td>手电</td><td>F</td><td>/</td><td>两人共用电池。一起关灯就能回充。</td></tr>
+      <tr><td>正面</td><td>E</td><td>.</td><td>按住观察自己，松开恢复跟随。</td></tr>
+      <tr><td>禁键</td><td>S</td><td>↓</td><td>一人回头，两人出局。</td></tr>
+    </tbody>
+  </table>
+  <p class="comboHint">尝试打出连招帮助自己！</p>
+</dialog>
+<section id="picker" hidden aria-labelledby="pickTitle">
+  <div class="pickHead"><h2 id="pickTitle">选择角色</h2><p>点击两侧模型切换玩家，当前为 <strong id="choosing">P1</strong> 选择动物</p></div>
+  <div class="cast">
+  <article id="card0" class="playerCard p1">
+    <button class="avatar" aria-label="为 P1 选角">
+      <span class="badge">P1 <small>左上出发</small></span>
+      <span class="podium"><canvas width="300" height="300" aria-hidden="true"></canvas></span>
+      <span class="species"></span><span class="latin"></span>
+    </button>
+    <div class="pickNav">
+      <button class="prev" aria-label="P1 上一个角色">A</button>
+      <button class="rotate" aria-label="旋转 P1 的预览模型">↻ 转身</button>
+      <button class="next" aria-label="P1 下一个角色">D</button>
+    </div>
+  </article>
+  <div id="roster" role="group" aria-label="九种动物"></div>
+  <article id="card1" class="playerCard p2">
+    <button class="avatar" aria-label="为 P2 选角">
+      <span class="badge">P2 <small>右下出发</small></span>
+      <span class="podium"><canvas width="300" height="300" aria-hidden="true"></canvas></span>
+      <span class="species"></span><span class="latin"></span>
+    </button>
+    <div class="pickNav">
+      <button class="prev" aria-label="P2 上一个角色">←</button>
+      <button class="rotate" aria-label="旋转 P2 的预览模型">↻ 转身</button>
+      <button class="next" aria-label="P2 下一个角色">→</button>
+    </div>
+  </article>
+  </div>
+  <div class="pickBottom"><button id="back" class="secondary">返回</button><button id="enterMaze" class="primary">进入迷宫 <span>➜</span></button></div>
+</section>
+<div id="fright" hidden><b id="culprit"></b><canvas id="face" width="420" height="400"></canvas><video id="failureVideo" playsinline preload="auto"></video></div>
+<section id="outcome" class="message" hidden aria-live="polite"><div class="eyebrow" id="outcomeLabel"></div><h2 id="outcomeTitle"></h2><p id="outcomeText"></p>
+<button class="secondary" id="reselect">重新选角</button> <button class="primary" id="restart">重新开始 <span>➜</span></button></section>
+<aside id="credits" hidden aria-label="素材来源与致谢"><h3><span aria-hidden="true">↗</span> 安全出口 <small>EXIT</small></h3>
+<strong>素材来源与致谢</strong>
+<dl><dt>图片素材</dt><dd><a href="https://huaban.com/user/dnxnyncs6u">dnxnyncs6u</a> · <a href="https://huaban.com/user/jnolzujdz1">jnolzujdz1</a> · <a href="https://huaban.com/user/nb666com">nb666com</a> · <a href="https://huaban.com/user/mxxa7awdfv">mxxa7awdfv</a></dd>
+<dt>BGM</dt><dd><a href="https://www.aigei.com/space/1043616">爱给网 / 1043616</a></dd>
+<dt>其它音效</dt><dd><a href="https://www.aigei.com/space/10070445">爱给网 / 10070445</a></dd>
+<dt>假人弹出音效</dt><dd><a href="https://www.aigei.com/space/1183128">爱给网 / 1183128</a></dd></dl></aside>
+<div id="error" hidden>当前浏览器无法创建 3D 画面，请开启硬件加速后重新加载。</div>
+</main>
+<footer>
+<div class="controls p1" id="controls0"><b>P1</b><label><kbd data-code="KeyW">W</kbd>前进</label><label><kbd data-code="KeyA">A</kbd>左转</label><label><kbd data-code="KeyD">D</kbd>右转</label><label class="switch"><kbd data-code="KeyF">F</kbd><span id="lamp0">开关灯</span></label><label title="按住 E 观察角色正面"><kbd data-code="KeyE">E</kbd>正面</label><label class="forbid"><kbd data-code="KeyS">S</kbd>禁用</label></div>
+<div class="clock"><svg><use href="#timericon"/></svg><div><small>本局用时</small><output id="time">00:00.0</output></div></div>
+<div class="controls p2" id="controls1"><b>P2</b><label><kbd data-code="ArrowUp">↑</kbd>前进</label><label><kbd data-code="ArrowLeft">←</kbd>左转</label><label><kbd data-code="ArrowRight">→</kbd>右转</label><label class="switch"><kbd data-code="Slash">/</kbd><span id="lamp1">开关灯</span></label><label title="按住英文句号键观察角色正面"><kbd data-code="Period">.</kbd>正面</label><label class="forbid"><kbd data-code="ArrowDown">↓</kbd>禁用</label></div>
+</footer>
+<script src="assets/textures/wall-atlas.js"></script><script src="src/maze.js"></script><script src="src/illusions.js"></script><script src="src/animals.js"></script><script src="src/picker.js"></script><script src="src/ink.js"></script><script src="src/renderer.js"></script><script src="src/duo.js"></script><script src="src/main.js"></script>
+</body></html>
